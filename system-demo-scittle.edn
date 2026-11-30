@@ -16,7 +16,10 @@
 
 {:modules-dir "modules"
 
- :modules ["sente-browser" "nrepl-proxy-server" "nrepl-server"]
+ ;; sente-browser requires mcp-nrepl, directory-browser and telemetry-db;
+ ;; they must load before it.
+ :modules ["telemetry-db" "mcp-nrepl" "directory-browser"
+           "sente-browser" "nrepl-proxy-server" "nrepl-server"]
 
  :config {"sente-browser" {:enabled true :ws-port 8190 :bootstrap-port 8191}
           "nrepl-proxy-server" {:enabled true :port 2667 :write-port-file? true}
